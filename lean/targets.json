@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e060a4d36039c6f606712dd1b1607651329dd833a913778ce7629cb51cc623df",
-      "source": {
-        "revision": "35c270ef11f3418735d971443039c6930a325e44",
-        "path": "README.md",
-        "sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5",
-        "authors": [
-          "Leroy Quet"
-        ],
-        "locator": "Leroy Quet, OEIS A125219, revision thirteen, lines five and six, partial sum rule and permutation question.",
-        "prior_credit": "Leroy Quet posed the question in OEIS A125219 in January 2007. Ray Chandler extended the sequence and supplied a program."
-      },
       "reading": {
         "en": {
           "statement": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $t\\ge 1$ occur as $a(n)$ for some $n\\ge 1$?",
@@ -35,7 +23,43 @@
           "title": "Quet 的部分和为完全幂的数列能取遍正整数吗？",
           "value": "判断每个部分和都必须是完全幂这一条件会不会让某个正整数永远无法入选。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The initial sum is empty and one is an allowed power. Thus the first term is one. A sufficiently large square always gives an unused increment, so the next choice exists after every finite prefix.",
+        "correspondence": {
+          "conclusion": "Each positive integer occurs as a term of the sequence.",
+          "correspondence": "At index n the sum over smaller indices gives exactly the previous total. Adding the candidate makes the sum inclusive as in the original. Admissibility requires a positive unused increment and witnesses for the base and exponent. The comparison against all such candidates enforces the minimum. This fixes a unique sequence without repetitions. Coverage is therefore equivalent to being a permutation.",
+          "definitions": "Use natural indices starting at zero. Index n describes the next choice after n terms. Each new term and the base of the power are positive. The exponent is a natural number at least two.",
+          "hypotheses": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.",
+          "reviewer": "site-review-Yee98XRL0uXK_mIxj3TCYfaMEEKO-0_b-DY9aco9gcY",
+          "scope": "The initial sum is empty and one is an allowed power. Thus the first term is one. A sufficiently large square always gives an unused increment, so the next choice exists after every finite prefix.",
+          "source_statement": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $t\\ge 1$ occur as $a(n)$ for some $n\\ge 1$?"
+        },
+        "dependencies": "Natural numbers, finite sums over an initial segment, integer powers and order.",
+        "domains": "Use natural indices starting at zero. Index n describes the next choice after n terms. Each new term and the base of the power are positive. The exponent is a natural number at least two.",
+        "evidence": {
+          "audit_sha256": "7d6040dcf5571d54d022850bf4f2d274cadf740b447c9f16112c5706e06933af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1a6796dd7e19fbbecf252c8c5e2408f31f7247761210795d140b7816dde6ca0d"
+        },
+        "nonvacuity": "The first four terms are one, three, four and eight. The corresponding sums are one, four, eight and sixteen.",
+        "preparer": "site-publication-35c270ef11f3418735d971443039c6930a325e44",
+        "reviewer": "site-review-Yee98XRL0uXK_mIxj3TCYfaMEEKO-0_b-DY9aco9gcY",
+        "source_sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5",
+        "target_digest": "e060a4d36039c6f606712dd1b1607651329dd833a913778ce7629cb51cc623df"
+      },
+      "source": {
+        "authors": [
+          "Leroy Quet"
+        ],
+        "locator": "Leroy Quet, OEIS A125219, revision thirteen, lines five and six, partial sum rule and permutation question.",
+        "path": "README.md",
+        "prior_credit": "Leroy Quet posed the question in OEIS A125219 in January 2007. Ray Chandler extended the sequence and supplied a program.",
+        "revision": "35c270ef11f3418735d971443039c6930a325e44",
+        "sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5"
+      },
+      "state": "ready",
+      "target_digest": "e060a4d36039c6f606712dd1b1607651329dd833a913778ce7629cb51cc623df"
     }
   }
 }

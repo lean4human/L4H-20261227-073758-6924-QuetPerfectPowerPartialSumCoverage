@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The increment zero is excluded even if the old sum is already a power.",
+      "clause": "positive",
+      "conclusion": "Every value in a valid sequence is therefore strictly positive.",
+      "definitions": "Strict natural-number order relative to zero defines positive increments.",
+      "dependencies": "The formal condition only uses natural numbers and their ordinary order.",
+      "hypotheses": "This condition is independent of the power check and preceding-history exclusion.",
+      "nonvacuity": "At the first position the legal increment one satisfies this condition.",
+      "quantifiers": "Each next value is tested as a positive natural-number candidate.",
+      "scope_and_credit": "The first sentence of source line five specifies a positive integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At position zero there are no earlier indices to exclude.",
+      "clause": "unused",
+      "conclusion": "This forces every accepted sequence value to occur at most once.",
+      "definitions": "For each earlier index the corresponding sequence value differs from the candidate.",
+      "dependencies": "The check requires natural-number indexing, comparison and inequality.",
+      "hypotheses": "The strict index bound includes exactly the earlier positions under zero indexing.",
+      "nonvacuity": "At the eighth position the candidate four is disallowed because it appeared earlier.",
+      "quantifiers": "Every earlier index is quantified separately for the current candidate.",
+      "scope_and_credit": "This implements the condition of not occurring earlier on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range is empty at index zero and its sum is zero.",
+      "clause": "sum",
+      "conclusion": "The expression is the updated prefix sum from the original source.",
+      "definitions": "The sum over the range of previous indices precedes the new increment.",
+      "dependencies": "The only dependency is ordinary finite summation of natural numbers.",
+      "hypotheses": "The candidate itself contributes exactly once to the running total.",
+      "nonvacuity": "The first seven verified values sum to thirty-two before the eighth increment.",
+      "quantifiers": "The previous sum collects all indices strictly below the current index.",
+      "scope_and_credit": "The source describes the sum of all terms through the position being selected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first position one is the smallest possible allowed total.",
+      "clause": "power",
+      "conclusion": "This ensures every completed prefix has an allowed total.",
+      "definitions": "The updated prefix total must equal an ordinary natural-number power.",
+      "dependencies": "Natural-number exponentiation supplies the mathematical power operation.",
+      "hypotheses": "The accompanying restrictions impose positive base and exponent at least two.",
+      "nonvacuity": "Forty-nine is the square of seven at the eighth selection.",
+      "quantifiers": "The existence of a base and exponent is required for each proposed candidate.",
+      "scope_and_credit": "This is exactly the equality to a power stated on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One to the second power makes the first choice possible.",
+      "clause": "base",
+      "conclusion": "The inclusion of one agrees with the independent initial power sequence.",
+      "definitions": "The base ranges over natural numbers strictly greater than zero.",
+      "dependencies": "Natural-number order suffices to state the base restriction.",
+      "hypotheses": "The condition allows the base one and excludes the base zero.",
+      "nonvacuity": "The eighth choice can be witnessed by base seven and exponent two.",
+      "quantifiers": "A base is chosen for each candidate total as part of the power test.",
+      "scope_and_credit": "The original name allows any positive integer as the base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent two is included and exponent one is outside the range.",
+      "clause": "exponent",
+      "conclusion": "The range includes squares and all higher integer powers.",
+      "definitions": "The exponent is subject to the lower bound of two.",
+      "dependencies": "Ordinary natural-number order and exponentiation are used.",
+      "hypotheses": "No upper bound on the exponent is imposed in the statement.",
+      "nonvacuity": "The totals four and eight have witnesses with exponents two and three.",
+      "quantifiers": "A natural-number exponent is existentially quantified for each tested total.",
+      "scope_and_credit": "Line five explicitly gives the exponent as any integer at least two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first position the empty history leaves only the positivity and power conditions.",
+      "clause": "admissible",
+      "conclusion": "The rule cannot choose a number that fails even one admission condition.",
+      "definitions": "The next value passes positivity, exclusion and the updated power equation.",
+      "dependencies": "The three checks are combined in the exact Lean candidate definition.",
+      "hypotheses": "The preceding values and their sum are taken from that same sequence.",
+      "nonvacuity": "All sixty-eight printed entries independently passed the candidate test.",
+      "quantifiers": "Every natural index in the asserted sequence must pass the full candidate test.",
+      "scope_and_credit": "This encodes the source condition before imposing leastness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the initial position one is the least positive admissible value.",
+      "clause": "least",
+      "conclusion": "This picks the least choice and makes each greedy extension unique.",
+      "definitions": "The selected value is bounded above by every admissible alternative.",
+      "dependencies": "Natural-number order and well-ordering validate the least-candidate construction.",
+      "hypotheses": "The selected value is itself admissible by the preceding conjunct.",
+      "nonvacuity": "At position eight thirty-six gives an already used increment before forty-nine is reached.",
+      "quantifiers": "All admissible alternatives are quantified at each fixed index.",
+      "scope_and_credit": "The source uses the word smallest for each successive choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside both the required range and the set of selected values.",
+      "clause": "permutation",
+      "conclusion": "Universal occurrence is therefore equivalent to a permutation of the positives.",
+      "definitions": "Occurrence means equality to a value of the same recursively constrained sequence.",
+      "dependencies": "Sequence uniqueness and pairwise distinctness justify the equivalence to the source question.",
+      "hypotheses": "The preceding-history restriction ensures injectivity and all selected values are positive.",
+      "nonvacuity": "Six remains absent in the verified finite prefix and the question is about eventual coverage.",
+      "quantifiers": "Every positive natural number has a witnessing index of occurrence.",
+      "scope_and_credit": "The permutation question appears on line six of the fixed original entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a6796dd7e19fbbecf252c8c5e2408f31f7247761210795d140b7816dde6ca0d",
+  "repository": "lean4human/L4H-20261227-073758-6924-QuetPerfectPowerPartialSumCoverage",
+  "reviewer_operation": "site-review-Yee98XRL0uXK_mIxj3TCYfaMEEKO-0_b-DY9aco9gcY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The natural indices are shifted from the source by one. Least admissibility at each position, with all earlier values excluded and the running sum an allowed positive power, uniquely determines the sequence. Future squares give arbitrarily large admissible sums, so some unused increment exists at every step. All selected values are distinct and positive. The separate universal occurrence condition consequently states exactly the full permutation question.",
+  "source_digest": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5",
+  "target_id": "proposition"
+}

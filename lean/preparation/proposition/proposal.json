@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integer",
+      "id": "positive",
+      "lean_fragment": "0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not occurring earlier in the sequence",
+      "id": "unused",
+      "lean_fragment": "∀ i : ℕ, i < n → a i ≠ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum{k=1 to n} a(k)",
+      "id": "sum",
+      "lean_fragment": "(∑ i ∈ Finset.range n, a i) + m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "j^r",
+      "id": "power",
+      "lean_fragment": "= j ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "j = any positive integer",
+      "id": "base",
+      "lean_fragment": "0 < j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r = any integer >= 2",
+      "id": "exponent",
+      "lean_fragment": "2 ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the smallest positive integer",
+      "id": "admissible",
+      "lean_fragment": "quetPowerChoice a n (a n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "smallest",
+      "id": "least",
+      "lean_fragment": "∀ m : ℕ, quetPowerChoice a n m → a n ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of the positive integers",
+      "id": "permutation",
+      "lean_fragment": "∀ t : ℕ, 0 < t → ∃ i : ℕ, a i = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-35c270ef11f3418735d971443039c6930a325e44",
+  "reading": {
+    "en": {
+      "contribution": "Determine whether making each partial sum a perfect power can keep a positive integer out of the sequence forever.",
+      "credit": "Leroy Quet posed the question in OEIS A125219 in January 2007. Ray Chandler extended the sequence and supplied a program.",
+      "motivation": "Six is missing even after ten thousand terms. At which running totals could it first be chosen?",
+      "statement": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $t\\ge 1$ occur as $a(n)$ for some $n\\ge 1$?",
+      "title": "Does Quet’s sequence with perfect power partial sums reach every positive integer?"
+    },
+    "zh": {
+      "contribution": "判断每个部分和都必须是完全幂这一条件会不会让某个正整数永远无法入选。",
+      "credit": "Leroy Quet 于 2007 年 1 月在 OEIS A125219 中提出这个问题。Ray Chandler 补充了数列的后续项和程序。",
+      "motivation": "前一万项中仍然没有六。部分和达到什么数时，六才有机会第一次入选？",
+      "statement": "令 $S_0=0$。对每个 $n\\ge1$，从尚未在 $a(1),\\ldots,a(n-1)$ 中出现过的正整数中选取最小的一个作为 $a(n)$，使得存在整数 $j\\ge1$、$r\\ge2$ 满足 $S_{n-1}+a(n)=j^r$。令 $S_n=S_{n-1}+a(n)$。这里允许完全幂 $1$。\n\n这个数列是正整数的一个排列吗？换言之，对每个正整数 $t$，是否都存在 $n\\ge1$ 使得 $a(n)=t$？",
+      "title": "Quet 的部分和为完全幂的数列能取遍正整数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-073758-6924-QuetPerfectPowerPartialSumCoverage",
+  "review_scope": {
+    "boundary_cases": "The initial sum is empty and one is an allowed power. Thus the first term is one. A sufficiently large square always gives an unused increment, so the next choice exists after every finite prefix.",
+    "correspondence": {
+      "conclusion": "Each positive integer occurs as a term of the sequence.",
+      "correspondence": "At index n the sum over smaller indices gives exactly the previous total. Adding the candidate makes the sum inclusive as in the original. Admissibility requires a positive unused increment and witnesses for the base and exponent. The comparison against all such candidates enforces the minimum. This fixes a unique sequence without repetitions. Coverage is therefore equivalent to being a permutation.",
+      "definitions": "Use natural indices starting at zero. Index n describes the next choice after n terms. Each new term and the base of the power are positive. The exponent is a natural number at least two.",
+      "hypotheses": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.",
+      "reviewer": "site-review-Yee98XRL0uXK_mIxj3TCYfaMEEKO-0_b-DY9aco9gcY",
+      "scope": "The initial sum is empty and one is an allowed power. Thus the first term is one. A sufficiently large square always gives an unused increment, so the next choice exists after every finite prefix.",
+      "source_statement": "Start with $S_0=0$. For $n\\ge1$, let $a(n)$ be the least positive integer not among $a(1),\\ldots,a(n-1)$ such that $S_{n-1}+a(n)=j^r$ for some integers $j\\ge1$ and $r\\ge2$. Set $S_n=S_{n-1}+a(n)$. In particular, $1$ is an allowed power.\n\nIs the resulting sequence a permutation of the positive integers? Equivalently, does every integer $t\\ge 1$ occur as $a(n)$ for some $n\\ge 1$?"
+    },
+    "dependencies": "Natural numbers, finite sums over an initial segment, integer powers and order.",
+    "domains": "Use natural indices starting at zero. Index n describes the next choice after n terms. Each new term and the base of the power are positive. The exponent is a natural number at least two.",
+    "nonvacuity": "The first four terms are one, three, four and eight. The corresponding sums are one, four, eight and sixteen.",
+    "preparer": "site-publication-35c270ef11f3418735d971443039c6930a325e44",
+    "reviewer": "site-review-Yee98XRL0uXK_mIxj3TCYfaMEEKO-0_b-DY9aco9gcY",
+    "source_sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5",
+    "target_digest": "e060a4d36039c6f606712dd1b1607651329dd833a913778ce7629cb51cc623df"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leroy Quet"
+    ],
+    "locator": "Leroy Quet, OEIS A125219, revision thirteen, lines five and six, partial sum rule and permutation question.",
+    "path": "README.md",
+    "prior_credit": "Leroy Quet posed the question in OEIS A125219 in January 2007. Ray Chandler extended the sequence and supplied a program.",
+    "revision": "35c270ef11f3418735d971443039c6930a325e44",
+    "sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5"
+  },
+  "source_digest": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5",
+  "sources": {
+    "README.md": {
+      "sha256": "57c9e720eb36ac340a2068093c1f6a1860a7ac75e712eaed10f4e97ab6da29c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Data.Nat.Basic\n\ndef quetPowerChoice (a : ℕ → ℕ) (n m : ℕ) : Prop :=\n  0 < m ∧ (∀ i : ℕ, i < n → a i ≠ m) ∧\n    ∃ j r : ℕ, 0 < j ∧ 2 ≤ r ∧ (∑ i ∈ Finset.range n, a i) + m = j ^ r\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ,\n    (∀ n : ℕ, quetPowerChoice a n (a n) ∧\n      ∀ m : ℕ, quetPowerChoice a n m → a n ≤ m) ∧\n    ∀ t : ℕ, 0 < t → ∃ i : ℕ, a i = t\n",
+    "state": "preparing",
+    "target_digest": "e060a4d36039c6f606712dd1b1607651329dd833a913778ce7629cb51cc623df"
+  },
+  "target_id": "proposition"
+}
